@@ -32,5 +32,21 @@ public class ChatBot {
         for (int i = 0; i <= userInput; i++) {
             System.out.println(i + "!");
         }
+
+        System.out.println("Let's test your programming knowledge!!");
+        System.out.println("Why do we use methods in programming?");
+        System.out.println("1. To repeat a statement multiple times.");
+        System.out.println("2. To decompose a program into smaller subroutines.");
+        System.out.println("3. To find syntax errors in code.");
+        System.out.println("4. To store data permanently.");
+
+        int answer;
+        do {
+            answer = scanner.nextInt();
+            if (answer != 2) {
+                System.out.println("Wrong answer. Please try again...");
+            }
+        } while (answer != 2);
+            System.out.println("Congratulations! have a nice day!");
     }
 }
