@@ -1,11 +1,14 @@
-import java.util.Locale;
+import java.util.Random;
 import java.util.Scanner;
 
 public class hangman {
     public static void main(String[] args) {
         System.out.println("HANGMAN");
 
-        String word = "python";
+        String[] words = {"python", "java", "javascript", "kotlin"};
+
+        Random random = new Random();
+        String word = words[random.nextInt(words.length)];
 
         Scanner scanner = new Scanner(System.in);
         System.out.print("Guess the word: > ");
