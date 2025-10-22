@@ -10,8 +10,10 @@ public class hangman {
         Random random = new Random();
         String word = words[random.nextInt(words.length)];
 
+        String hint = word.substring(0, 2) + "-".repeat(word.length() -2);
+
         Scanner scanner = new Scanner(System.in);
-        System.out.print("Guess the word: > ");
+        System.out.print("Guess the word " + hint + ": > ");
         String guess = scanner.nextLine().trim().toLowerCase();
 
         if (guess.equals(word)) {
