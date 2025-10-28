@@ -5,12 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e28583f0-92c5-4e7f-aba1-f9b5c4647580" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/java_java_project.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/CoffeMachine/CoffeMachine.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/CoffeMachine/CoffeMachine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/CoffeMachine/CoffeMachine.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
