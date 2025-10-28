@@ -6,31 +6,84 @@ public class CoffeMachine {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Write how many ml of water the coffee machine has: ");
-        int water = scanner.nextInt();
+        int beans = 120;
+        int water = 400;
+        int milk = 540;
+        int cups = 9;
+        int money = 550;
 
-        System.out.println("Write how many ml of milk the coffee machine has: ");
-        int milk = scanner.nextInt();
+        while (true) {
+            System.out.println("Write action (buy, fill, take, exit): ");
+            String action = scanner.next();
 
-        System.out.println("Write how many grams of coffee beans the coffee machine has: ");
-        int beans = scanner.nextInt();
+            if (action.equals("buy")) {
+                System.out.println("What do you want to buy?: 1 - espresso, 2 - latte, 3 - cappuccino.");
+                String choice = scanner.next();
 
-        System.out.println("Write how many cups of coffee you will need: ");
-        int cupsNeed = scanner.nextInt();
+                if (choice.equals("1")) {
+                    if (water >= 250 && beans >= 15 && cups > 0) {
+                        water -= 250;
+                        beans-= 15;
+                        money += 4;
+                        cups--;
+                        System.out.println("I have enough resources, making you a coffee.. ... ..");
+                    } else {
+                        System.out.println("Sorry, not enough ingredients!");
+                    }
+                } else if (choice.equals("2")) {
+                    if (water >= 350 && milk >= 80 && beans >= 20 && cups > 0) {
+                        water -= 350;
+                        milk -= 80;
+                        beans-= 20;
+                        money += 8;
+                        cups--;
+                        System.out.println("I have enough resources, making you a coffee.. ... ..");
+                    } else {
+                        System.out.println("Sorry, not enough ingredients!");
+                    }
+                } else if (choice.equals("3")) {
+                    if (water >= 200 && milk >= 100 && beans >= 15 && cups > 0) {
+                        water -= 200;
+                        milk -= 100;
+                        beans-= 15;
+                        money += 7;
+                        cups--;
+                        System.out.println("I have enough resources, making you a coffee.. ... ..");
+                    } else {
+                        System.out.println("Sorry, not enough ingredients!");
+                    }
+                } else if (choice.equals("back")) {
+                    continue;
+                }
 
-        int waterForCup = 200;
-        int milkForCup = 50;
-        int beansForCup = 15;
+            } else if (action.equals("fill")) {
+                System.out.println("Write how many ml of water you want to add: ");
+                water += scanner.nextInt();
 
-        int possibleCups = Math.min(Math.min(water / waterForCup, milk / milkForCup), beans / beansForCup);
+                System.out.println("Write how many ml of milk you want to add: ");
+                milk += scanner.nextInt();
 
-        if (possibleCups == cupsNeed) {
-            System.out.println("Yes, I can make that amount of coffee");
-        } else if (possibleCups > cupsNeed) {
-            System.out.println("Yes, I can make that amount of coffee (and even" + (possibleCups - cupsNeed) + " more than that)");
-        } else {
-            System.out.println("No, I can make only " + possibleCups + " cups of coffee");
+                System.out.println("Write how many grams of coffee beans you want to add: ");
+                beans += scanner.nextInt();
 
+                System.out.println("Write how many disposable cups you want to add: ");
+                cups += scanner.nextInt();
+            } else if (action.equals("take")) {
+                System.out.println("I gave you $" + money + ".");
+                money = 0;
+            } else if (action.equals("exit")) {
+                break;
+            }
+
+            System.out.println();
+            System.out.println("The Coffee Machine has:");
+            System.out.println(water + " ml of water");
+            System.out.println(milk + " ml of milk");
+            System.out.println(beans + " gram of beans");
+            System.out.println(cups + " disposable cups");
+            System.out.println("$ " + money + " of money");
+            System.out.println();
         }
+
     }
 }
