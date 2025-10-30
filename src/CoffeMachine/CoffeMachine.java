@@ -20,12 +20,12 @@ public class CoffeMachine {
     private static State state = State.CHOOSING_ACTION;
 
     public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
         printStatePrompt();
 
-        while (input.hasNext()) {
-            String userInput = input.next();
-            handleInput(userInput);
+        while (scanner.hasNext()) {
+            String input = scanner.next();
+            handleInput(input);
         }
     }
 
@@ -51,6 +51,7 @@ public class CoffeMachine {
                         printStatePrompt();
                     }
                     case "exit" -> System.exit(0);
+                    default -> System.out.println("Invalid input!");
                 }
             }
 
@@ -62,10 +63,12 @@ public class CoffeMachine {
                 }
 
                 switch (input) {
-                    case "1" -> makeCoffee(250, 0, 16, 4);
-                    case "2" -> makeCoffee(350, 75, 20, 7);
-                    case "3" -> makeCoffee(200, 100, 12, 6);
+                    case "1" -> makeCoffee("Espresso", 250, 0, 16, 4);
+                    case "2" -> makeCoffee("Latte", 350, 75, 20, 7);
+                    case "3" -> makeCoffee("Cappuccino", 200, 100, 12, 6);
+                    default -> System.out.println("Unknown coffee type sorry..");
                 }
+
                 state = State.CHOOSING_ACTION;
                 printStatePrompt();
             }
@@ -96,7 +99,7 @@ public class CoffeMachine {
         }
     }
 
-    private static void makeCoffee(int waterNeed, int milkNeed, int beansNeed, int price) {
+    private static void makeCoffee(String type, int waterNeed, int milkNeed, int beansNeed, int price) {
         if (water < waterNeed) {
             System.out.println("Sorry, not enough water!");
         } else if (milk < milkNeed) {
@@ -106,11 +109,22 @@ public class CoffeMachine {
         } else if (cups < 1) {
             System.out.println("Sorry, not enough cups!");
         } else {
-            System.out.println("I have enough resources, making you a coffee!");
+            System.out.println("Starting to make a coffee");
+            System.out.println("Grinding coffee beans");
+            System.out.println("Boiling water");
+            System.out.println("Mixing boiled water with crushed coffee beans");
+
+            if (milkNeed > 0) {
+                System.out.println("Pouring some milk into the cup");
+            }
+
+            System.out.println("Pouring coffee into the cup");
+            System.out.println("Coffee is ready! (" + type + ")");
+
             water -= waterNeed;
             milk -= milkNeed;
             beans -= beansNeed;
-            cups--;
+            cups --;
             money += price;
         }
     }
