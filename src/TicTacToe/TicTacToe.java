@@ -13,7 +13,37 @@ public class TicTacToe {
         }
 
         printGrid(grid);
-        System.out.println(checkGameState(grid));
+
+        while (true) {
+            System.out.print("Enter the coordinates: ");
+            String xStr = scanner.next();
+            if (!xStr.matches("\\d+")) {
+                System.out.println("You should enter numbers!");
+                continue;
+            }
+            int x = Integer.parseInt(xStr);
+            if (!scanner.hasNextInt()) {
+                System.out.println("You should enter numbers!");
+                scanner.nextLine();
+                continue;
+            }
+            int y = scanner.nextInt();
+
+            if (x < 1 || x > 3 || y < 1 || y > 3) {
+                System.out.println("Coordinates should be from 1 to 3!");
+                continue;
+            }
+
+            if (grid[x - 1][y - 1] != '_') {
+                System.out.println("This cell is occupied! Choose another one!");
+                continue;
+            }
+
+            grid[x - 1][y - 1] = 'X';
+            break;
+        }
+
+        printGrid(grid);
     }
 
     public static void printGrid(char[][] grid) {
@@ -25,33 +55,5 @@ public class TicTacToe {
         }
         System.out.println("---------");
     }
-
-    public static String checkGameState(char[][] g) {
-        int xCount = 0, oCount = 0;
-        for (char[] r : g)
-            for (char c : r) {
-                if (c == 'X') xCount++;
-                else if (c == 'O') oCount++;
-            }
-
-        boolean xWin = win(g, 'X');
-        boolean oWin = win(g, 'O');
-
-        if ((xWin && oWin) || Math.abs(xCount - oCount) > 1)
-            return "Impossible";
-        if (xWin) return "X wins";
-        if (oWin) return "O wins";
-        if (xCount + oCount == 9) return "Draw";
-        return "Game not finished";
-    }
-
-    public static boolean win(char[][] g, char p) {
-        for (int i = 0; i < 3; i++) {
-            if ((g[i][0] == p && g[i][1] == p && g[i][2] == p) ||
-                    (g[0][i] == p && g[1][i] == p && g[2][i] == p))
-                return true;
-        }
-        return (g[0][0] == p && g[1][1] == p && g[2][2] == p) ||
-                (g[0][2] == p && g[1][1] == p && g[2][0] == p);
-    }
 }
+
