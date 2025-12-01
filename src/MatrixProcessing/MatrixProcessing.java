@@ -23,6 +23,7 @@ public class MatrixProcessing {
                 case 3 -> multiplyMatrices();
                 case 0 -> { return; }
                 case 4 -> transposeMenu();
+                case 5 -> determinantMenu();
                 default -> System.out.println("Invalid input!");
             }
 
@@ -184,5 +185,58 @@ public class MatrixProcessing {
         return t;
     }
 
+    private static void determinantMenu() {
+        int n = sc.nextInt();
+        int m = sc.nextInt();
 
+        if (n != m) {
+            System.out.println("The operation cannot be performed.");
+            return;
+        }
+
+        double[][] A = readMatrix(n, m);
+
+        double det = determinant(A);
+
+        System.out.println("The result is:");
+        System.out.println(det);
+    }
+
+    private static double determinant(double[][] a) {
+        int n = a.length;
+
+        // матриця 1×1
+        if (n == 1)
+            return a[0][0];
+
+        // матриця 2×2
+        if (n == 2)
+            return a[0][0] * a[1][1] - a[0][1] * a[1][0];
+
+        double det = 0;
+
+        for (int col = 0; col < n; col++) {
+            det += Math.pow(-1, col) * a[0][col] * determinant(minor(a, 0, col));
+        }
+
+        return det;
+    }
+
+    private static double[][] minor(double[][] a, int row, int col) {
+        int n = a.length;
+        double[][] m = new double[n - 1][n - 1];
+
+        int r = 0;
+        for (int i = 0; i < n; i++) {
+            if (i == row) continue;
+            int c = 0;
+            for (int j = 0; j < n; j++) {
+                if (j == col) continue;
+                m[r][c++] = a[i][j];
+            }
+            r++;
+        }
+
+        return m;
+    }
 }
