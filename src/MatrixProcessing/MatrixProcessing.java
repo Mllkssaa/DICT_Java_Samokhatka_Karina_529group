@@ -9,10 +9,13 @@ public class MatrixProcessing {
 
         while(true){
             System.out.println("""
-                    1. Add Matrix
+                    1. Add Matrices
                     2. Multiply matrix by a constant
                     3. Multiply matrices
-                    4. Exit""");
+                    4. Transpose matrix
+                    5. Calculate a determinant
+                    6. Inverse matrix
+                    0. Exit""");
             System.out.print("Enter choice: ");
 
             int choice = sc.nextInt();
@@ -21,9 +24,10 @@ public class MatrixProcessing {
                 case 1 -> add();
                 case 2 -> multiplyConstant();
                 case 3 -> multiplyMatrices();
-                case 0 -> { return; }
                 case 4 -> transposeMenu();
                 case 5 -> determinantMenu();
+                case 6 -> inverseMatrix();
+                case 0 -> { return; }
                 default -> System.out.println("Invalid input!");
             }
 
@@ -238,5 +242,48 @@ public class MatrixProcessing {
         }
 
         return m;
+    }
+
+    private static void inverseMatrix() {
+        int n = sc.nextInt();
+        int m = sc.nextInt();
+
+        if (n != m) {
+            System.out.println("This matrix doesn't have an inverse.");
+            return;
+        }
+
+        double[][] A = readMatrix(n, m);
+
+        double det = determinant(A);
+
+        if (det == 0) {
+            System.out.println("This matrix doesn't have an inverse.");
+            return;
+        }
+
+        double[][] adj = adjoint(A);
+
+        double[][] inv = new double[n][n];
+
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                inv[i][j] = adj[i][j] / det;
+
+        System.out.println("The result is:");
+        printMatrix(inv);
+    }
+
+    private static double[][] adjoint(double[][] a) {
+        int n = a.length;
+        double[][] adj = new double[n][n];
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                adj[j][i] = Math.pow(-1, i + j) * determinant(minor(a, i, j));
+            }
+        }
+
+        return adj;
     }
 }
