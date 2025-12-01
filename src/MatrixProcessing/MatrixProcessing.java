@@ -21,7 +21,8 @@ public class MatrixProcessing {
                 case 1 -> add();
                 case 2 -> multiplyConstant();
                 case 3 -> multiplyMatrices();
-                case 4 -> { return; }
+                case 0 -> { return; }
+                case 4 -> transposeMenu();
                 default -> System.out.println("Invalid input!");
             }
 
@@ -103,4 +104,85 @@ public class MatrixProcessing {
             System.out.println();
         }
     }
+
+    private static void transposeMenu() {
+        System.out.println("""
+            1. Main diagonal
+            2. Side diagonal
+            3. Vertical line
+            4. Horizontal line""");
+        System.out.print("Your choice: ");
+
+        int type = sc.nextInt();
+
+        int n = sc.nextInt();
+        int m = sc.nextInt();
+        double[][] A = readMatrix(n, m);
+
+        double[][] result;
+
+        switch (type) {
+            case 1 -> result = transposeMain(A);
+            case 2 -> result = transposeSide(A);
+            case 3 -> result = transposeVertical(A);
+            case 4 -> result = transposeHorizontal(A);
+            default -> {
+                System.out.println("Invalid input!");
+                return;
+            }
+        }
+
+        System.out.println("The result is:");
+        printMatrix(result);
+    }
+
+    private static double[][] transposeMain(double[][] a) {
+        int n = a.length;
+        int m = a[0].length;
+        double[][] t = new double[m][n];
+
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < m; j++)
+                t[j][i] = a[i][j];
+
+        return t;
+    }
+
+    private static double[][] transposeSide(double[][] a) {
+        int n = a.length;
+        int m = a[0].length;
+        double[][] t = new double[m][n];
+
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < m; j++)
+                t[m - j - 1][n - i - 1] = a[i][j];
+
+        return t;
+    }
+
+    private static double[][] transposeVertical(double[][] a) {
+        int n = a.length;
+        int m = a[0].length;
+        double[][] t = new double[n][m];
+
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < m; j++)
+                t[i][m - j - 1] = a[i][j];
+
+        return t;
+    }
+
+    private static double[][] transposeHorizontal(double[][] a) {
+        int n = a.length;
+        int m = a[0].length;
+        double[][] t = new double[n][m];
+
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < m; j++)
+                t[n - i - 1][j] = a[i][j];
+
+        return t;
+    }
+
+
 }
