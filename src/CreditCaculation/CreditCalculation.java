@@ -1,64 +1,53 @@
 package CreditCaculation;
-import java.util.Scanner;
 
 public class CreditCalculation {
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter the loan principal: ");
-        int principal = sc.nextInt();
-
-        System.out.print("""
-                What do you want to calculate?
-                type "n" for number of monthly payments,
-                type "a" for annuity monthly payment amount,
-                type "p" for loan principal:""");
-
-        String choice = sc.next();
-
-        System.out.println("Enter the loan principal: ");
-        double principal1 = sc.nextDouble();
-
-        double payment = 0;
-        int periods = 0;
-
-        if (choice.equals("a")) {
-            System.out.print("Enter the monthly payment: ");
-            payment = sc.nextInt();
+        if (args.length < 4) {
+            System.out.println("Incorrect parameters");
+            return;
         }
 
-        if (choice.equals("n")) {
-            System.out.print("Enter the number of periods: ");
-            periods = sc.nextInt();
-        }
+        String type = args[0];         // Тип платежу: diff або annuity
+        String principalStr = args[1]; // Сума кредиту
+        String periodsStr = args[2];   // Кількість місяців
+        String interestStr = args[3];  // Річна ставка %
 
-        System.out.println("Enter the loan interest: ");
-        double interest = sc.nextDouble();
+        try {
+            double principal = Double.parseDouble(principalStr);
+            int periods = Integer.parseInt(periodsStr);
+            double interest = Double.parseDouble(interestStr);
 
-        double i = interest / (12 * 100);
+            if (principal < 0 || periods < 0 || interest < 0) {
+                System.out.println("Incorrect parameters");
+                return;
+            }
 
-        if (choice.equals("a")) {
-            double annuity = principal * i * Math.pow(1 + i, periods) / (Math.pow(1 + i, periods) - 1);
-            System.out.println("Your monthly payment = " + (int) Math.ceil(annuity) + ".");
+            double i = interest / (12 * 100); // Місячна ставка
 
-        } else if (choice.equals("n")) {
-        double n = Math.log(payment / (payment - i * principal) / Math.log(1 + i));
-        int months = (int) Math.ceil(n);
+            if (type.equalsIgnoreCase("diff")) {
+                double total = 0;
+                for (int m = 1; m <= periods; m++) {
+                    double payment = principal / periods +
+                            i * (principal - principal * (m - 1) / periods);
+                    int rounded = (int) Math.ceil(payment);
+                    total += rounded;
+                    System.out.println("Month " + m + ": payment is " + rounded);
+                }
+                System.out.println("Overpayment = " + (int) (total - principal));
 
-        int years = months / 12;
-        int remMonths = months % 12;
+            } else if (type.equalsIgnoreCase("annuity")) {
+                double annuityPayment = principal * i * Math.pow(1 + i, periods) /
+                        (Math.pow(1 + i, periods) - 1);
+                int rounded = (int) Math.ceil(annuityPayment);
+                System.out.println("Annuity payment = " + rounded);
+                System.out.println("Overpayment = " + (int) (rounded * periods - principal));
+            } else {
+                System.out.println("Incorrect parameters");
+            }
 
-        if (years > 0 && remMonths > 0)
-            System.out.println("It will take " + years + " years and " + remMonths + " months to repay this loan.");
-        else if  (years > 0)
-            System.out.println("It will take " + years + " months to repay this loan.");
-        else
-            System.out.println("It will take " + remMonths + " months to repay this loan!");
-
-        } else if  (choice.equals("p")) {
-            double loan = payment / (i * Math.pow(1 + i, periods) / (Math.pow(1 + i, periods) - 1));
-            System.out.println("Your loan principal = " + (int) loan + ".");
+        } catch (NumberFormatException e) {
+            System.out.println("Incorrect parameters");
         }
     }
 }

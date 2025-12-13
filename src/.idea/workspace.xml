@@ -6,6 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="85b0de1a-8b51-4d30-b9bf-08154aae591f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/CreditCaculation/CreditCalculation.java" beforeDir="false" afterPath="$PROJECT_DIR$/CreditCaculation/CreditCalculation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/java_java_project/CreditCaculation/CreditCalculation.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/java_java_project/CreditCaculation/CreditCalculation.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,6 +46,15 @@
     "kotlin-language-version-configured": "true"
   }
 }]]></component>
+  <component name="RunManager">
+    <configuration name="Unnamed" type="Application" factoryName="Application" nameIsGenerated="true">
+      <module name="java_java_project" />
+      <option name="PROGRAM_PARAMETERS" value="diff 100000 10 10" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
