@@ -10,30 +10,56 @@ public class CreditCalculation {
         int principal = sc.nextInt();
 
         System.out.print("""
-    What do you want to calculate?
-    type "m" - for number of monthly payments,
-    type "p" - for monthly payment:""");
+                What do you want to calculate?
+                type "n" for number of monthly payments,
+                type "a" for annuity monthly payment amount,
+                type "p" for loan principal:""");
 
         String choice = sc.next();
 
-        if (choice.equals("m")) {
+        System.out.println("Enter the loan principal: ");
+        double principal1 = sc.nextDouble();
+
+        double payment = 0;
+        int periods = 0;
+
+        if (choice.equals("a")) {
             System.out.print("Enter the monthly payment: ");
-            int payment = sc.nextInt();
+            payment = sc.nextInt();
+        }
 
-            int month = (int) Math.ceil((double) principal / payment);
-            System.out.println("It will take " + month + " month to repay the loan ");
-        } else if (choice.equals("p")) {
-            System.out.print("Enter the number of months: ");
-            int months = sc.nextInt();
+        if (choice.equals("n")) {
+            System.out.print("Enter the number of periods: ");
+            periods = sc.nextInt();
+        }
 
-            int payment = (int) Math.ceil((double) principal / months);
-            int lastpayment = principal - payment * (months - 1);
+        System.out.println("Enter the loan interest: ");
+        double interest = sc.nextDouble();
 
-            if (payment == lastpayment) {
-                System.out.println("Your monthly payment = " + payment);
-            } else {
-                System.out.println("Your monthly payment = " + payment + " and the last payment = " + lastpayment + ".");
-            }
+        double i = interest / (12 * 100);
+
+        if (choice.equals("a")) {
+            double annuity = principal * i * Math.pow(1 + i, periods) / (Math.pow(1 + i, periods) - 1);
+            System.out.println("Your monthly payment = " + (int) Math.ceil(annuity) + ".");
+
+        } else if (choice.equals("n")) {
+        double n = Math.log(payment / (payment - i * principal) / Math.log(1 + i));
+        int months = (int) Math.ceil(n);
+
+        int years = months / 12;
+        int remMonths = months % 12;
+
+        if (years > 0 && remMonths > 0)
+            System.out.println("It will take " + years + " years and " + remMonths + " months to repay this loan.");
+        else if  (years > 0)
+            System.out.println("It will take " + years + " months to repay this loan.");
+        else
+            System.out.println("It will take " + remMonths + " months to repay this loan!");
+
+        } else if  (choice.equals("p")) {
+            double loan = payment / (i * Math.pow(1 + i, periods) / (Math.pow(1 + i, periods) - 1));
+            System.out.println("Your loan principal = " + (int) loan + ".");
         }
     }
 }
+
